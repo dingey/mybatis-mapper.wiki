@@ -202,6 +202,66 @@ class Some{
      * @return 列表
      */
     List<T> listByIds(Iterable<? extends Serializable> ids);
+
+/**
+     * 根据update参数修改记录
+     * <p>示例:
+     * <p><pre>{@code new Update<User>().set(User::getName,"test").eq(User::getId,1L)}
+     * 生成SQL为：UPDATE user SET name = ? WHERE id = ?
+     * </pre>
+     *
+     * @param update 参数，支持lambda形式写法
+     * @return 影响的行数
+     */
+    int update(Update<T> update);
+
+    /**
+     * 根据delete构建删除语句
+     * <p>示例:
+     * <p><pre>{@code new Delete<User>().eq(User::getId,1L)}
+     * 生成SQL为：DELETE FROM user WHERE id = 1L
+     * </pre>
+     *
+     * @param delete 参数
+     * @return 影响的行数
+     */
+    int delete(Delete<T> delete);
+
+    /**
+     * 根据select构建查询多条记录语句
+     * <p>示例:
+     * <p><pre>{@code new Select<User>().eq(User::getId,1L)}
+     * 生成SQL为：SELECT * FROM user WHERE id = 1L
+     * </pre>
+     *
+     * @param select 参数
+     * @return 影响的行数
+     */
+    List<T> selectList(AbstractSelect<T, ?> select);
+
+    /**
+     * 根据select构建查询一条记录语句
+     * <p>示例:
+     * <p><pre>{@code new Select<User>().eq(User::getId,1L)}
+     * 生成SQL为：SELECT * FROM user WHERE id = 1L
+     * </pre>
+     *
+     * @param select 参数
+     * @return 影响的行数
+     */
+    T selectOne(AbstractSelect<T, ?> select);
+
+    /**
+     * 根据select构建查询总数语句
+     * <p>示例:
+     * <p><pre>{@code new Select<User>().eq(User::getId,1L)}
+     * 生成SQL为：SELECT COUNT(*) FROM user WHERE id = 1L
+     * </pre>
+     *
+     * @param select 参数
+     * @return 影响的行数
+     */
+    long selectCount(AbstractSelect<T, ?> select);
 ```
 ## 扩展增强
 支持将两列的结果隐射为Map格式,第1列为key,第2列为value。
@@ -215,6 +275,19 @@ Map<Long, List<Long>> selectUserRoleIds(Collection<Long> ids);
 
 @MapKey
 Map<Long, Set<Long>> selectUserRoleIdsSet(Collection<Long> ids);
+```
+## lambda支持
+提供Select、MysqlSelect、OracleSelect、Insert、Update形式的支持，满足单表的绝大多数操作场景；
+```
+  new Select<Man>()
+.select(Man::getId, Man::getName)
+.from(Man.class)
+.eq(Man::getIsDel, 0)
+                .orderBy(Man::getId);
+
+new Update<Man>().set(Man::getAge, 1).eq(Man::getId, 1);
+
+new Insert<Man>().values();
 ```
 
 ## 原理
