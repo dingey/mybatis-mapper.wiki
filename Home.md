@@ -1,6 +1,16 @@
 ## mybatis CRUD通用方法支持
 
-## 用法
+## 快速开始
+### 依赖
+```
+<!-- spring自动装配 -->
+<dependency>
+    <groupId>com.github.dingey</groupId>
+    <artifactId>mybatis-mapper-spring-starter</artifactId>
+    <version>0.5.4</version>
+</dependency>
+```
+### 使用
 继承BaseMapper即可使用get/list/insert/update等方法
 ```
 public interface SomeMapper extends BaseMapper<Some> {
@@ -12,6 +22,8 @@ class Some{
   String n;
 }
 ```
+## 参考项目
+[ mapper-demo](https://github.com/dingey/mapper-demo/blob/main/src/test/java/com/d/ManTest.java)
 ## 方法一览
 ```
  /**
@@ -293,23 +305,6 @@ new Insert<Man>().values();
 ## 原理
 轻量级基于mybatis注解@InsertProvider/@UpdateProvider/@SelectProvider实现的。
 
-## 依赖
-
-```
-<!-- 该依赖需要手动装配 -->
-<dependency>
-    <groupId>com.github.dingey</groupId>
-    <artifactId>mybatis-mapper</artifactId>
-    <version>0.5.4</version>
-</dependency>
-
-<!-- spring自动装配 -->
-<dependency>
-    <groupId>com.github.dingey</groupId>
-    <artifactId>mybatis-mapper-spring-starter</artifactId>
-    <version>0.5.4</version>
-</dependency>
-```
 ## 配置项
 ```
 mybatis:
@@ -329,3 +324,4 @@ mybatis:
 | @Column  | 是 |
 | @SequenceGenerator  | 是 |
 | @MapKey  | 是 |
+| @Id | 是 |
