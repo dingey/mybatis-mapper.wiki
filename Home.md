@@ -300,14 +300,14 @@ new Insert<Man>().values();
 <dependency>
     <groupId>com.github.dingey</groupId>
     <artifactId>mybatis-mapper</artifactId>
-    <version>0.5.0</version>
+    <version>0.5.4</version>
 </dependency>
 
 <!-- spring自动装配 -->
 <dependency>
     <groupId>com.github.dingey</groupId>
     <artifactId>mybatis-mapper-spring-starter</artifactId>
-    <version>0.5.0</version>
+    <version>0.5.4</version>
 </dependency>
 ```
 ## 配置项
